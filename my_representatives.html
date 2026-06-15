@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Naam Naadu - My Representatives</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#d8e2ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-secondary-fixed-variant": "#00513e",
+                        "on-surface": "#1a1b1f",
+                        "on-tertiary-fixed-variant": "#852400",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001a42",
+                        "on-surface-variant": "#44474f",
+                        "surface-container-high": "#e9e7ed",
+                        "on-tertiary-fixed": "#3a0b00",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f1f0f5",
+                        "secondary": "#086b53",
+                        "on-background": "#1a1b1f",
+                        "inverse-primary": "#aec6ff",
+                        "on-secondary-container": "#167159",
+                        "surface-bright": "#faf9fe",
+                        "secondary-fixed": "#a0f3d4",
+                        "primary-container": "#1d3a6e",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "surface-container": "#eeedf2",
+                        "on-error-container": "#93000a",
+                        "background": "#faf9fe",
+                        "surface": "#faf9fe",
+                        "primary": "#002456",
+                        "surface-dim": "#dad9de",
+                        "outline-variant": "#c4c6d1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002117",
+                        "primary-fixed-dim": "#aec6ff",
+                        "on-tertiary-container": "#ff825a",
+                        "secondary-fixed-dim": "#84d6b9",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#a0f3d4",
+                        "on-primary-container": "#8ba5e0",
+                        "outline": "#747780",
+                        "tertiary": "#4c1100",
+                        "inverse-surface": "#2f3034",
+                        "surface-tint": "#435e94",
+                        "tertiary-container": "#711e00",
+                        "on-primary-fixed-variant": "#2a467a",
+                        "surface-container-low": "#f4f3f8",
+                        "surface-variant": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .representative-card {
+            transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .representative-card:active {
+            transform: scale(0.98);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+    <!-- TopAppBar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline">
+        <div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-7xl mx-auto">
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-primary dark:text-primary-fixed"
+                    data-icon="location_on">location_on</span>
+                <h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Naam Naadu</h1>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-150">
+                    <span class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant"
+                        data-icon="notifications">notifications</span>
+                </button>
+            </div>
+        </div>
+    </header>
+    <main class="mt-20 px-margin-mobile max-w-7xl mx-auto">
+        <!-- Title Section -->
+        <div class="mb-lg">
+            <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-xs">Your Representatives</h2>
+            <p class="font-body-md text-body-md text-on-surface-variant">Connect with your local leaders for Ward 12,
+                Thousand Lights Constituency.</p>
+        </div>
+        <!-- Bento Grid for Representatives -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-md">
+            <!-- MLA Card - Highlighted -->
+            <div
+                class="representative-card bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-md relative overflow-hidden group">
+                <div
+                    class="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-full -mr-8 -mt-8 transition-transform group-hover:scale-110">
+                </div>
+                <div class="flex items-start gap-md">
+                    <div
+                        class="w-16 h-16 rounded-full bg-secondary-fixed-dim flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-on-secondary-fixed text-3xl"
+                            data-icon="person_apron">person_apron</span>
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-label-md text-label-md text-primary bg-primary-fixed px-3 py-1 rounded-full">MLA</span>
+                            <span class="font-caption text-caption text-on-surface-variant">TVK</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-lg font-bold text-on-surface mt-1">Dr. Prabhu</h3>
+                        <!-- <p class="font-body-md text-label-md text-on-surface-variant"> MLA</p> -->
+                    </div>
+                </div>
+                <div class="flex gap-sm mt-auto">
+                    <a class="flex-1 flex items-center justify-center gap-2 bg-primary text-on-primary py-3 rounded-xl font-label-md text-label-md active:scale-95 duration-150 transition-all"
+                        href="tel:+910000000000">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="call">call</span> Call Office
+                    </a>
+                    <button
+                        class="p-3 border border-outline-variant rounded-xl hover:bg-surface-container-low active:scale-95 duration-150">
+                        <span class="material-symbols-outlined text-primary" data-icon="mail">mail</span>
+                    </button>
+                </div>
+            </div>
+            <!-- Councillor Card - Green Theme -->
+            <div
+                class="representative-card bg-secondary-container/10 border border-secondary/20 rounded-xl p-md flex flex-col gap-md">
+                <div class="flex items-start gap-md">
+                    <div
+                        class="w-16 h-16 rounded-full bg-secondary-fixed-dim flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-on-secondary-fixed text-3xl"
+                            data-icon="person_apron">person_apron</span>
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-label-md text-label-md text-secondary bg-secondary-fixed px-3 py-1 rounded-full">Councillor</span>
+                            <span class="font-caption text-caption text-on-surface-variant">Ward 12</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-lg font-bold text-on-surface mt-1">Thiru. S. Kumaran</h3>
+                        <p class="font-body-md text-label-md text-on-surface-variant"> Madurai Corporation</p>
+                    </div>
+                </div>
+                <div class="flex gap-sm mt-auto">
+                    <a class="flex-1 flex items-center justify-center gap-2 bg-secondary text-on-secondary py-3 rounded-xl font-label-md text-label-md active:scale-95 duration-150 transition-all"
+                        href="tel:+910000000000">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="call">call</span> Call Now
+                    </a>
+                </div>
+            </div>
+            <!-- Ward Incharge Card -->
+            <div
+                class="representative-card bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex flex-col gap-md">
+                <div class="flex items-start gap-md">
+                    <div
+                        class="w-16 h-16 rounded-full bg-surface-container-high flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-on-surface-variant text-3xl"
+                            data-icon="engineering">engineering</span>
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-label-md text-label-md text-on-tertiary-fixed-variant bg-tertiary-fixed px-3 py-1 rounded-full">Ward
+                                Incharge</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-lg font-bold text-on-surface mt-1">R. Venkatesh</h3>
+                        <p class="font-body-md text-label-md text-on-surface-variant">Field Officer • Ward 12</p>
+                    </div>
+                </div>
+                <div class="flex gap-sm mt-auto">
+                    <a class="flex-1 flex items-center justify-center gap-2 border border-primary text-primary py-3 rounded-xl font-label-md text-label-md active:scale-95 duration-150 transition-all"
+                        href="tel:+910000000000">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="call">call</span> Contact
+                    </a>
+                </div>
+            </div>
+            <!-- District Collector Card -->
+            <div
+                class="representative-card bg-primary-container text-on-primary-container rounded-xl p-md flex flex-col gap-md lg:col-span-1">
+                <div class="flex items-start gap-md">
+                    <div
+                        class="w-16 h-16 rounded-full bg-primary-fixed-dim flex items-center justify-center flex-shrink-0">
+                        <span class="material-symbols-outlined text-primary text-3xl"
+                            data-icon="account_balance">account_balance</span>
+                    </div>
+                    <div class="flex-grow">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="font-label-md text-label-md text-on-primary-fixed bg-primary-fixed px-3 py-1 rounded-full">District
+                                Collector</span>
+                        </div>
+                        <h3 class="font-headline-md text-body-lg font-bold text-white mt-1">P . Akash</h3>
+                        <p class="font-body-md text-label-md text-on-primary-container opacity-80">Madurai District</p>
+                    </div>
+                </div>
+                <div class="flex gap-sm mt-auto">
+                    <button
+                        class="flex-1 flex items-center justify-center gap-2 bg-on-primary-container text-primary-container py-3 rounded-xl font-label-md text-label-md active:scale-95 duration-150 transition-all">
+                        <span class="material-symbols-outlined text-[20px]" data-icon="info">info</span> Collectorate
+                        Info
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Information Tooltip -->
+        <div
+            class="mt-xl p-md bg-surface-container-low rounded-xl border border-outline-variant/50 flex gap-md items-center">
+            <span class="material-symbols-outlined text-primary" data-icon="help_outline">help_outline</span>
+            <p class="font-body-md text-caption text-on-surface-variant leading-relaxed">
+                Representatives are automatically assigned based on your registered location. If you believe your ward
+                info is incorrect, please update your address in the <strong>Profile</strong> section.
+            </p>
+        </div>
+    </main>
+    <!-- BottomNavBar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-2 py-3 bg-surface-container dark:bg-surface-container-lowest z-50 rounded-t-xl shadow-md">
+        <!-- Home (Active) -->
+        <a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl p-2 active:scale-90 duration-200 transition-all"
+            href="homepage.html">
+            <span class="material-symbols-outlined" data-icon="home"
+                style="font-variation-settings: 'FILL' 1;">home</span>
+            <span class="font-label-md text-label-md">Home</span>
+        </a>
+        <!-- Report -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200"
+            href="report_issue.html">
+            <span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+            <span class="font-label-md text-label-md">Report</span>
+        </a>
+        <!-- Map -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200"
+            href="wardmap.html">
+            <span class="material-symbols-outlined" data-icon="map">map</span>
+            <span class="font-label-md text-label-md">Map</span>
+        </a>
+        <!-- Reps -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200"
+            href="my_representatives.html">
+            <span class="material-symbols-outlined" data-icon="groups">groups</span>
+            <span class="font-label-md text-label-md">Reps</span>
+        </a>
+        <!-- Profile -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200"
+            href="profile.html">
+            <span class="material-symbols-outlined" data-icon="person">person</span>
+            <span class="font-label-md text-label-md">Profile</span>
+        </a>
+    </nav>
+</body>
+
+</html>

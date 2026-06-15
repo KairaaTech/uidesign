@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Naam Naadu - Civic Empowerment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#d8e2ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-secondary-fixed-variant": "#00513e",
+                    "on-surface": "#1a1b1f",
+                    "on-tertiary-fixed-variant": "#852400",
+                    "surface-container-highest": "#e3e2e7",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#001a42",
+                    "on-surface-variant": "#44474f",
+                    "surface-container-high": "#e9e7ed",
+                    "on-tertiary-fixed": "#3a0b00",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f1f0f5",
+                    "secondary": "#086b53",
+                    "on-background": "#1a1b1f",
+                    "inverse-primary": "#aec6ff",
+                    "on-secondary-container": "#167159",
+                    "surface-bright": "#faf9fe",
+                    "secondary-fixed": "#a0f3d4",
+                    "primary-container": "#1d3a6e",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb59e",
+                    "surface-container": "#eeedf2",
+                    "on-error-container": "#93000a",
+                    "background": "#faf9fe",
+                    "surface": "#faf9fe",
+                    "primary": "#002456",
+                    "surface-dim": "#dad9de",
+                    "outline-variant": "#c4c6d1",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#002117",
+                    "primary-fixed-dim": "#aec6ff",
+                    "on-tertiary-container": "#ff825a",
+                    "secondary-fixed-dim": "#84d6b9",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#a0f3d4",
+                    "on-primary-container": "#8ba5e0",
+                    "outline": "#747780",
+                    "tertiary": "#4c1100",
+                    "inverse-surface": "#2f3034",
+                    "surface-tint": "#435e94",
+                    "tertiary-container": "#711e00",
+                    "on-primary-fixed-variant": "#2a467a",
+                    "surface-container-low": "#f4f3f8",
+                    "surface-variant": "#e3e2e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "base": "4px",
+                    "gutter": "16px",
+                    "sm": "12px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "xs": "8px",
+                    "xl": "32px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .splash-gradient {
+            background: linear-gradient(135deg, #ff4b2b 0%, #ffb400 100%);
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-box {
+            background-color: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            animation: logo-entrance 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .tamil-letter {
+            font-size: 56px;
+            color: #ff4b2b;
+            font-weight: 700;
+        }
+
+        @keyframes logo-entrance {
+            0% { transform: scale(0) rotate(-45deg); opacity: 0; }
+            100% { transform: scale(1) rotate(0); opacity: 1; }
+        }
+
+        @keyframes fade-in-up {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        .fade-in-delayed {
+            animation: fade-in-up 0.8s ease-out forwards;
+            opacity: 0;
+            animation-delay: 0.6s;
+        }
+
+        .tagline-container {
+            position: absolute;
+            bottom: 48px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .ripple-effect {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: ripple 4s infinite linear;
+            z-index: 0;
+        }
+
+        @keyframes ripple {
+            0% { transform: scale(0.8); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: scale(2.5); opacity: 0; }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="bg-surface">
+<div class="splash-gradient overflow-hidden">
+<div class="ripple-effect w-[400px] h-[400px]"></div>
+<div class="ripple-effect w-[600px] h-[600px]" style="animation-delay: 1.5s;"></div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="logo-box mb-6">
+<span class="tamil-letter">ந</span>
+</div>
+<div class="flex flex-col items-center fade-in-delayed">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-white tracking-tight">Naam Naadu</h1>
+<h2 class="font-headline-md text-headline-md text-white/90 -mt-1">நாடு</h2>
+</div>
+</div>
+<div class="tagline-container px-margin-mobile fade-in-delayed" style="animation-delay: 1.2s;">
+<p class="font-label-md text-label-md text-white/80 tracking-widest uppercase">
+                Your ward. Your voice. Your vote.
+            </p>
+</div>
+<div class="absolute inset-0 pointer-events-none opacity-20">
+
+</div>
+</div>
+<script>
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Naam Naadu Splash Screen Loaded');
+            
+            
+            setTimeout(() => {
+                const logo = document.querySelector('.logo-box');
+                if(logo) {
+                    logo.classList.add('hover:scale-105', 'transition-transform', 'duration-300');
+                }
+            }, 2000);
+        });
+
+        
+        window.addEventListener('click', () => {
+            const body = document.body;
+            body.style.transition = 'opacity 0.5s ease-out';
+            body.style.opacity = '0';
+            setTimeout(() => {
+                console.log('Navigate to Main Experience');
+                window.location.href = 'register.html';
+            }, 500);
+        });
+    </script>
+</body></html>

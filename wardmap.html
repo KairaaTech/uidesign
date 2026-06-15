@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Naam Naadu - Ward Map</title>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Leaflet CSS -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#d8e2ff",
+                    "error": "#ba1a1a",
+                    "tertiary-fixed": "#ffdbd0",
+                    "on-secondary-fixed-variant": "#00513e",
+                    "on-surface": "#1a1b1f",
+                    "on-tertiary-fixed-variant": "#852400",
+                    "surface-container-highest": "#e3e2e7",
+                    "on-error": "#ffffff",
+                    "on-primary-fixed": "#001a42",
+                    "on-surface-variant": "#44474f",
+                    "surface-container-high": "#e9e7ed",
+                    "on-tertiary-fixed": "#3a0b00",
+                    "on-primary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "inverse-on-surface": "#f1f0f5",
+                    "secondary": "#086b53",
+                    "on-background": "#1a1b1f",
+                    "inverse-primary": "#aec6ff",
+                    "on-secondary-container": "#167159",
+                    "surface-bright": "#faf9fe",
+                    "secondary-fixed": "#a0f3d4",
+                    "primary-container": "#1d3a6e",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-fixed-dim": "#ffb59e",
+                    "surface-container": "#eeedf2",
+                    "on-error-container": "#93000a",
+                    "background": "#faf9fe",
+                    "surface": "#faf9fe",
+                    "primary": "#002456",
+                    "surface-dim": "#dad9de",
+                    "outline-variant": "#c4c6d1",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#002117",
+                    "primary-fixed-dim": "#aec6ff",
+                    "on-tertiary-container": "#ff825a",
+                    "secondary-fixed-dim": "#84d6b9",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-container": "#a0f3d4",
+                    "on-primary-container": "#8ba5e0",
+                    "outline": "#747780",
+                    "tertiary": "#4c1100",
+                    "inverse-surface": "#2f3034",
+                    "surface-tint": "#435e94",
+                    "tertiary-container": "#711e00",
+                    "on-primary-fixed-variant": "#2a467a",
+                    "surface-container-low": "#f4f3f8",
+                    "surface-variant": "#e3e2e7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "32px",
+                    "base": "4px",
+                    "gutter": "16px",
+                    "sm": "12px",
+                    "lg": "24px",
+                    "margin-mobile": "16px",
+                    "xs": "8px",
+                    "xl": "32px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "caption": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            vertical-align: middle;
+        }
+        .map-container {
+            height: calc(100vh - 64px - 72px);
+            width: 100%;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .custom-marker {
+            background: transparent;
+            border: none;
+        }
+        .issue-popup .popup-title {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .issue-popup .popup-status {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+        .leaflet-popup-content-wrapper {
+            border-radius: 12px;
+            padding: 0;
+        }
+        .leaflet-popup-content {
+            margin: 12px 16px;
+        }
+        /* Custom animation for map type toggle */
+        .map-type-btn {
+            transition: all 0.2s ease;
+        }
+        .map-type-btn:hover {
+            transform: scale(1.05);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed" data-icon="location_on">location_on</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Naam Naadu</h1>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors active:scale-95 duration-150" data-icon="notifications">notifications</button>
+</div>
+</div>
+</header>
+<!-- Main Map Content Canvas -->
+<main class="pt-16 pb-20 relative min-h-screen">
+<!-- Floating Category Filter Chips -->
+<div class="absolute top-20 left-0 right-0 z-40 overflow-x-auto no-scrollbar py-2 px-margin-mobile" style="z-index: 800;">
+<div class="flex gap-xs">
+<button data-filter="all" class="filter-btn flex items-center gap-xs px-lg py-2 bg-primary text-on-primary rounded-full shadow-md whitespace-nowrap active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-sm" data-icon="all_inclusive">all_inclusive</span>
+<span class="font-label-md text-label-md">All Issues</span>
+</button>
+<button data-filter="sanitation" class="filter-btn flex items-center gap-xs px-lg py-2 bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full shadow-sm whitespace-nowrap active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+<span class="font-label-md text-label-md">Sanitation</span>
+</button>
+<button data-filter="roads" class="filter-btn flex items-center gap-xs px-lg py-2 bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full shadow-sm whitespace-nowrap active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-sm" data-icon="road">road</span>
+<span class="font-label-md text-label-md">Roads</span>
+</button>
+<button data-filter="lighting" class="filter-btn flex items-center gap-xs px-lg py-2 bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full shadow-sm whitespace-nowrap active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-sm" data-icon="lightbulb">lightbulb</span>
+<span class="font-label-md text-label-md">Lighting</span>
+</button>
+<button data-filter="water" class="filter-btn flex items-center gap-xs px-lg py-2 bg-surface-container-lowest text-on-surface border border-outline-variant rounded-full shadow-sm whitespace-nowrap active:scale-95 transition-transform duration-150">
+<span class="material-symbols-outlined text-sm" data-icon="water_drop">water_drop</span>
+<span class="font-label-md text-label-md">Water</span>
+</button>
+</div>
+</div>
+<!-- Full-screen Map View -->
+<div class="map-container relative w-full bg-surface-container-high">
+<div id="map" class="w-full h-full"></div>
+<!-- Map Controls -->
+<div class="absolute right-4 bottom-24 flex flex-col gap-sm z-30" style="z-index: 300000;">
+<button id="locateBtn" class="w-12 h-12 bg-surface-container-lowest text-on-surface-variant shadow-md rounded-full flex items-center justify-center border border-outline-variant active:bg-surface-container-high transition-colors hover:shadow-lg map-type-btn">
+<span class="material-symbols-outlined" data-icon="my_location">my_location</span>
+</button>
+<button id="resetViewBtn" class="w-12 h-12 bg-surface-container-lowest text-on-surface-variant shadow-md rounded-full flex items-center justify-center border border-outline-variant active:bg-surface-container-high transition-colors hover:shadow-lg map-type-btn">
+<span class="material-symbols-outlined" data-icon="layers">layers</span>
+</button>
+<button id="toggleMapTypeBtn" class="w-12 h-12 bg-surface-container-lowest text-on-surface-variant shadow-md rounded-full flex items-center justify-center border border-outline-variant active:bg-surface-container-high transition-colors hover:shadow-lg map-type-btn">
+<span class="material-symbols-outlined" data-icon="satellite_alt">satellite_alt</span>
+</button>
+</div>
+<!-- Map Type Indicator -->
+<div class="absolute left-4 bottom-24 z-30 bg-surface-container-lowest px-3 py-1.5 rounded-full shadow-md border border-outline-variant" style="z-index: 60000;">
+<span id="mapTypeIndicator" class="text-caption font-label-md text-on-surface-variant">🗺️ Street View</span>
+</div>
+</div>
+<!-- Floating Action Button: Report New -->
+<button id="reportNewBtn" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-40 bg-primary text-on-primary flex items-center gap-sm px-xl py-md rounded-full shadow-xl active:scale-95 transition-all hover:bg-primary-container hover:shadow-2xl">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-label-md text-label-md">Report New</span>
+</button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-2 py-3 bg-surface-container dark:bg-surface-container-lowest z-50 rounded-t-xl shadow-md">
+<!-- Home -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="homepage.html">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<!-- Report -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="report_issue.html">
+<span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+<span class="font-label-md text-label-md">Report</span>
+</a>
+<!-- Map (Active) -->
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl p-2 active:scale-90 duration-200 transition-all" href="wardmap.html">
+<span class="material-symbols-outlined" data-icon="map" style="font-variation-settings: 'FILL' 1;">map</span>
+<span class="font-label-md text-label-md">Map</span>
+</a>
+<!-- Reps -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="my_representatives.html">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-md text-label-md">Reps</span>
+</a>
+<!-- Profile -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200" href="profile.html">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</nav>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    // Initialize the map
+    const map = L.map('map').setView([9.9252, 78.1198], 13); // Madurai coordinates
+    
+    // Define different tile layers
+    const streetView = L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 19,
+        minZoom: 10
+    });
+    
+    const satelliteView = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+        attribution: 'Tiles &copy; Esri &mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community',
+        maxZoom: 19,
+        minZoom: 10
+    });
+    
+    const darkView = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+        subdomains: 'abcd',
+        maxZoom: 19,
+        minZoom: 10
+    });
+    
+    // Add default street view to map
+    let currentMapType = 'street';
+    streetView.addTo(map);
+    
+    // Custom marker icons
+    const openIcon = L.divIcon({
+        className: 'custom-marker',
+        html: '<div class="bg-error text-on-error p-2 rounded-full shadow-lg border-2 border-white" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><span class="material-symbols-outlined" style="font-size: 18px;" data-weight="fill">report</span></div>',
+        iconSize: [36, 36],
+        popupAnchor: [0, -18]
+    });
+    
+    const resolvedIcon = L.divIcon({
+        className: 'custom-marker',
+        html: '<div class="bg-secondary text-on-secondary p-2 rounded-full shadow-lg border-2 border-white" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><span class="material-symbols-outlined" style="font-size: 18px;" data-weight="fill">check_circle</span></div>',
+        iconSize: [36, 36],
+        popupAnchor: [0, -18]
+    });
+    
+    const inProgressIcon = L.divIcon({
+        className: 'custom-marker',
+        html: '<div class="bg-tertiary text-on-tertiary p-2 rounded-full shadow-lg border-2 border-white" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;"><span class="material-symbols-outlined" style="font-size: 18px;" data-weight="fill">engineering</span></div>',
+        iconSize: [36, 36],
+        popupAnchor: [0, -18]
+    });
+    
+    // Sample issue data
+    const issues = [
+        {
+            id: 1,
+            lat: 9.9352,
+            lng: 78.1098,
+            title: "Uncollected Waste",
+            description: "Garbage not collected for 3 days",
+            category: "sanitation",
+            status: "open",
+            date: "2024-01-15"
+        },
+        {
+            id: 2,
+            lat: 9.9152,
+            lng: 78.1298,
+            title: "Pothole Fixed",
+            description: "Large pothole repaired on Main Road",
+            category: "roads",
+            status: "resolved",
+            date: "2024-01-10"
+        },
+        {
+            id: 3,
+            lat: 9.9452,
+            lng: 78.0998,
+            title: "Streetlight Out",
+            description: "Streetlight not working for 2 weeks",
+            category: "lighting",
+            status: "open",
+            date: "2024-01-12"
+        },
+        {
+            id: 4,
+            lat: 9.9252,
+            lng: 78.1398,
+            title: "Drain Cleared",
+            description: "Blocked drainage system cleared",
+            category: "water",
+            status: "resolved",
+            date: "2024-01-08"
+        },
+        {
+            id: 5,
+            lat: 9.9552,
+            lng: 78.1198,
+            title: "Water Leakage",
+            description: "Pipeline burst causing water wastage",
+            category: "water",
+            status: "in-progress",
+            date: "2024-01-14"
+        },
+        {
+            id: 6,
+            lat: 9.9052,
+            lng: 78.1098,
+            title: "Road Damage",
+            description: "Major cracks on connecting road",
+            category: "roads",
+            status: "open",
+            date: "2024-01-13"
+        },
+        {
+            id: 7,
+            lat: 9.9352,
+            lng: 78.1498,
+            title: "Broken Streetlight",
+            description: "Pole damaged and light not working",
+            category: "lighting",
+            status: "in-progress",
+            date: "2024-01-11"
+        }
+    ];
+    
+    // Store markers for filtering
+    let markers = [];
+    
+    // Function to get marker icon based on status
+    function getMarkerIcon(status) {
+        if (status === 'resolved') return resolvedIcon;
+        if (status === 'in-progress') return inProgressIcon;
+        return openIcon;
+    }
+    
+    // Function to get status text and color
+    function getStatusInfo(status) {
+        const statusMap = {
+            'open': { text: 'Open', color: '#ba1a1a', bg: '#ffdad6' },
+            'in-progress': { text: 'In Progress', color: '#4c1100', bg: '#ffdbd0' },
+            'resolved': { text: 'Resolved', color: '#086b53', bg: '#a0f3d4' }
+        };
+        return statusMap[status] || statusMap['open'];
+    }
+    
+    // Add markers to map
+    issues.forEach(issue => {
+        const statusInfo = getStatusInfo(issue.status);
+        const marker = L.marker([issue.lat, issue.lng], {
+            icon: getMarkerIcon(issue.status)
+        }).addTo(map);
+        
+        // Custom popup content
+        const popupContent = `
+            <div class="issue-popup" style="min-width: 200px;">
+                <div class="popup-title" style="font-weight: 600; margin-bottom: 8px; font-size: 16px;">${issue.title}</div>
+                <div class="popup-status" style="background: ${statusInfo.bg}; color: ${statusInfo.color}; padding: 4px 8px; border-radius: 12px; font-size: 12px; display: inline-block; margin-bottom: 8px;">
+                    ${statusInfo.text}
+                </div>
+                <p style="margin: 8px 0; font-size: 14px; color: #44474f;">${issue.description}</p>
+                <div style="display: flex; gap: 8px; margin-top: 12px;">
+                    <span style="font-size: 12px; color: #747780;">📅 ${issue.date}</span>
+                    <span style="font-size: 12px; color: #747780;">🏷️ ${issue.category}</span>
+                </div>
+                <button onclick="viewIssueDetails(${issue.id})" style="margin-top: 12px; width: 100%; padding: 8px; background: #002456; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 14px;">
+                    View Details
+                </button>
+            </div>
+        `;
+        
+        marker.bindPopup(popupContent);
+        
+        // Store marker with metadata
+        markers.push({
+            marker: marker,
+            category: issue.category,
+            status: issue.status,
+            id: issue.id
+        });
+    });
+    
+    // Add a ward boundary polygon (sample area)
+    const wardBoundary = L.polygon([
+        [9.9452, 78.0898],
+        [9.9652, 78.1098],
+        [9.9552, 78.1398],
+        [9.9252, 78.1498],
+        [9.8952, 78.1298],
+        [9.9052, 78.0998],
+        [9.9252, 78.0898]
+    ], {
+        color: "#002456",
+        weight: 3,
+        opacity: 0.6,
+        fillColor: "#d8e2ff",
+        fillOpacity: 0.15,
+        dashArray: "5, 5"
+    }).addTo(map);
+    
+    wardBoundary.bindPopup("<strong>Ward 24 Boundary</strong><br>Madurai Corporation");
+    
+    // Filter functionality
+    let currentFilter = "all";
+    
+    function filterMarkers(category) {
+        currentFilter = category;
+        markers.forEach(item => {
+            if (category === "all" || item.category === category) {
+                item.marker.addTo(map);
+            } else {
+                map.removeLayer(item.marker);
+            }
+        });
+    }
+    
+    // Toggle map type function
+    function toggleMapType() {
+        const currentBounds = map.getBounds();
+        const currentCenter = map.getCenter();
+        const currentZoom = map.getZoom();
+        
+        if (currentMapType === 'street') {
+            map.removeLayer(streetView);
+            satelliteView.addTo(map);
+            currentMapType = 'satellite';
+            document.getElementById('mapTypeIndicator').innerHTML = '🛰️ Satellite View';
+            document.getElementById('toggleMapTypeBtn').innerHTML = '<span class="material-symbols-outlined">map</span>';
+            document.getElementById('toggleMapTypeBtn').style.background = '#002456';
+            document.getElementById('toggleMapTypeBtn').style.color = 'white';
+        } else if (currentMapType === 'satellite') {
+            map.removeLayer(satelliteView);
+            darkView.addTo(map);
+            currentMapType = 'dark';
+            document.getElementById('mapTypeIndicator').innerHTML = '🌙 Dark View';
+            document.getElementById('toggleMapTypeBtn').innerHTML = '<span class="material-symbols-outlined">satellite_alt</span>';
+            document.getElementById('toggleMapTypeBtn').style.background = '#1d3a6e';
+            document.getElementById('toggleMapTypeBtn').style.color = 'white';
+        } else {
+            map.removeLayer(darkView);
+            streetView.addTo(map);
+            currentMapType = 'street';
+            document.getElementById('mapTypeIndicator').innerHTML = '🗺️ Street View';
+            document.getElementById('toggleMapTypeBtn').innerHTML = '<span class="material-symbols-outlined">satellite_alt</span>';
+            document.getElementById('toggleMapTypeBtn').style.background = '';
+            document.getElementById('toggleMapTypeBtn').style.color = '';
+        }
+        
+        // Re-add ward boundary to ensure it stays on top
+        wardBoundary.addTo(map);
+        
+        // Restore view
+        map.setView(currentCenter, currentZoom);
+    }
+    
+    // Location button functionality
+    document.getElementById('locateBtn').addEventListener('click', () => {
+        if ("geolocation" in navigator) {
+            navigator.geolocation.getCurrentPosition((position) => {
+                const { latitude, longitude } = position.coords;
+                map.setView([latitude, longitude], 15);
+                L.popup()
+                    .setLatLng([latitude, longitude])
+                    .setContent("You are here")
+                    .openOn(map);
+            }, () => {
+                alert("Unable to get your location. Please enable location services.");
+            });
+        } else {
+            alert("Geolocation not supported by your browser");
+        }
+    });
+    
+    // Reset view button
+    document.getElementById('resetViewBtn').addEventListener('click', () => {
+        map.setView([9.9252, 78.1198], 13);
+    });
+    
+    // Toggle map type button
+    document.getElementById('toggleMapTypeBtn').addEventListener('click', toggleMapType);
+    
+    // Report new button
+    document.getElementById('reportNewBtn').addEventListener('click', () => {
+        console.log('Navigate to report page');
+        // window.location.href = 'report_issue.html';
+        alert('Navigate to Report New Issue page');
+    });
+    
+    // Filter buttons functionality
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const filterValue = this.getAttribute('data-filter');
+            
+            // Update button styles
+            document.querySelectorAll('.filter-btn').forEach(b => {
+                b.classList.remove('bg-primary', 'text-on-primary');
+                b.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+            });
+            this.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+            this.classList.add('bg-primary', 'text-on-primary');
+            
+            // Apply filter
+            filterMarkers(filterValue);
+        });
+    });
+    
+    // Global function for issue details
+    window.viewIssueDetails = function(issueId) {
+        const issue = issues.find(i => i.id === issueId);
+        if (issue) {
+            console.log('Viewing details for:', issue);
+            alert(`📋 Issue Details:\n\nTitle: ${issue.title}\nStatus: ${issue.status}\nCategory: ${issue.category}\nDate: ${issue.date}\nDescription: ${issue.description}`);
+            // Navigate to details page
+            // window.location.href = `issue-details.html?id=${issueId}`;
+        }
+    };
+    
+    // Optional: Add click listener to map for reporting at specific location
+    map.on('click', (e) => {
+        console.log('Clicked at:', e.latlng);
+        // Could open a form to report issue at clicked location
+        // For demo purposes, uncomment below to show coordinates
+        // alert(`Report issue at:\nLatitude: ${e.latlng.lat.toFixed(4)}\nLongitude: ${e.latlng.lng.toFixed(4)}`);
+    });
+    
+    console.log('Map initialized successfully with satellite view support!');
+</script>
+</body></html>

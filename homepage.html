@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Naam Naadu - Home Dashboard</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#d8e2ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-secondary-fixed-variant": "#00513e",
+                        "on-surface": "#1a1b1f",
+                        "on-tertiary-fixed-variant": "#852400",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001a42",
+                        "on-surface-variant": "#44474f",
+                        "surface-container-high": "#e9e7ed",
+                        "on-tertiary-fixed": "#3a0b00",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f1f0f5",
+                        "secondary": "#086b53",
+                        "on-background": "#1a1b1f",
+                        "inverse-primary": "#aec6ff",
+                        "on-secondary-container": "#167159",
+                        "surface-bright": "#faf9fe",
+                        "secondary-fixed": "#a0f3d4",
+                        "primary-container": "#1d3a6e",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "surface-container": "#eeedf2",
+                        "on-error-container": "#93000a",
+                        "background": "#faf9fe",
+                        "surface": "#faf9fe",
+                        "primary": "#002456",
+                        "surface-dim": "#dad9de",
+                        "outline-variant": "#c4c6d1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002117",
+                        "primary-fixed-dim": "#aec6ff",
+                        "on-tertiary-container": "#ff825a",
+                        "secondary-fixed-dim": "#84d6b9",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#a0f3d4",
+                        "on-primary-container": "#8ba5e0",
+                        "outline": "#747780",
+                        "tertiary": "#4c1100",
+                        "inverse-surface": "#2f3034",
+                        "surface-tint": "#435e94",
+                        "tertiary-container": "#711e00",
+                        "on-primary-fixed-variant": "#2a467a",
+                        "surface-container-low": "#f4f3f8",
+                        "surface-variant": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "caption": ["12px", { "lineHeight": "16px", "fontWeight": "500" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+    </style>
+    <style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface min-h-screen pb-24">
+    <!-- Top App Bar -->
+    <header
+        class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline h-16">
+        <div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-7xl mx-auto">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary dark:text-primary-fixed"
+                    data-icon="location_on">location_on</span>
+                <span
+                    class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Naam Naadu</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <button
+                    class="material-symbols-outlined text-on-surface-variant dark:text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-container-high transition-colors p-2 rounded-full"
+                    data-icon="notifications">notifications</button>
+            </div>
+        </div>
+    </header>
+    <main class="mt-20 px-margin-mobile max-w-7xl mx-auto space-y-lg">
+        <!-- Welcome Header -->
+        <section class="space-y-1">
+            <h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Hello, Aakash</h1>
+            <div class="flex items-center gap-1 text-on-surface-variant">
+                <span class="material-symbols-outlined text-[18px]" data-icon="location_on">location_on</span>
+                <span class="font-body-md text-body-md">Ward 12, Madurai</span>
+            </div>
+        </section>
+        <!-- Notification Pill -->
+        <!-- <div class="flex items-center justify-between bg-secondary-container text-on-secondary-container px-md py-sm rounded-xl transition-all active:scale-95">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="font-label-md text-label-md">Report #1024 resolved</span>
+</div>
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</div> -->
+        <!-- Dashboard Grid (Bento Style) -->
+        <div class="bento-grid">
+            <!-- Report Issue Card (Large Primary) -->
+            <button
+                class="col-span-2 bg-primary-container text-on-primary-container p-lg rounded-xl flex flex-col justify-between items-start h-40 shadow-md active:scale-[0.98] transition-transform relative overflow-hidden group">
+                <div class="absolute -right-4 -top-4 opacity-10 group-hover:opacity-20 transition-opacity">
+                    <span class="material-symbols-outlined text-[120px]" data-icon="camera">camera</span>
+                </div>
+                <div class="bg-primary/20 p-2 rounded-lg">
+                    <span class="material-symbols-outlined text-white" data-icon="camera">camera</span>
+                </div>
+                <span class="font-headline-md text-headline-md text-white">Report Issue</span>
+            </button>
+            <!-- Representatives -->
+            <button
+            data-href="my_representatives.html"
+            onclick="window.location.href=this.dataset.href"
+                class="glass-card p-md rounded-xl flex flex-col gap-xs items-start active:scale-[0.98] transition-transform border border-outline-variant">
+                <div class="bg-secondary-container/50 p-2 rounded-lg text-secondary">
+                    <span class="material-symbols-outlined" data-icon="groups">groups</span>
+                </div>
+                <span class="font-label-md text-label-md text-on-surface">Representatives</span>
+            </button>
+            <!-- Ward Map -->
+            <button
+            data-href="wardmap.html"
+            onclick="window.location.href=this.dataset.href"
+            class="glass-card p-md rounded-xl flex flex-col gap-xs items-start active:scale-[0.98] transition-transform border border-outline-variant">
+            <div class="bg-tertiary-fixed p-2 rounded-lg text-tertiary">
+                <span class="material-symbols-outlined" data-icon="map">map</span>
+            </div>
+            <span class="font-label-md text-label-md text-on-surface">Ward Map</span>
+        </button>
+            <!-- My Reports -->
+            <button
+            data-href="myreports.html"
+    onclick="window.location.href=this.dataset.href"
+                class="col-span-2 glass-card p-md rounded-xl flex items-center justify-between active:scale-[0.98] transition-transform border border-outline-variant">
+                <div class="flex items-center gap-md">
+                    <div class="bg-surface-container-high p-2 rounded-lg text-on-surface-variant">
+                        <span class="material-symbols-outlined" data-icon="list">list</span>
+                    </div>
+                    <span class="font-label-md text-label-md text-on-surface">My Reports</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <span
+                        class="bg-primary-fixed text-on-primary-fixed px-2 py-0.5 rounded-full text-[10px] font-bold">12
+                        Total</span>
+                    <span class="material-symbols-outlined text-outline" data-icon="chevron_right">chevron_right</span>
+                </div>
+            </button>
+        </div>
+        <!-- Recent Activity Feed -->
+        <section class="space-y-md">
+            <div class="flex justify-between items-center">
+                <h2 class="font-headline-md text-headline-md text-primary">Recent Activity</h2>
+                <button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+            </div>
+            <div class="space-y-sm">
+                <!-- Activity Item 1 -->
+                <div
+                    class="flex gap-md p-md bg-surface-container-lowest rounded-xl border border-outline-variant items-start">
+                    <div class="relative mt-1">
+                        <span class="block w-3 h-3 rounded-full bg-secondary"></span>
+                        <span class="absolute top-3 left-1.5 w-px h-12 bg-outline-variant/30"></span>
+                    </div>
+                    <div class="flex-1 space-y-1">
+                        <div class="flex justify-between">
+                            <p class="font-label-md text-label-md text-on-surface">Street Light Repair</p>
+                            <span class="font-caption text-caption text-outline">2h ago</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant">The maintenance team has fixed the
+                            flickering lights at Anna Nagar 4th Street.</p>
+                        <div
+                            class="inline-flex items-center gap-1 bg-secondary-container/30 text-on-secondary-container px-2 py-0.5 rounded-full mt-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider">Resolved</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- Activity Item 2 -->
+                <div
+                    class="flex gap-md p-md bg-surface-container-lowest rounded-xl border border-outline-variant items-start">
+                    <div class="relative mt-1">
+                        <span class="block w-3 h-3 rounded-full bg-error"></span>
+                    </div>
+                    <div class="flex-1 space-y-1">
+                        <div class="flex justify-between">
+                            <p class="font-label-md text-label-md text-on-surface">Garbage Overflow</p>
+                            <span class="font-caption text-caption text-outline">Yesterday</span>
+                        </div>
+                        <p class="font-body-md text-body-md text-on-surface-variant">Report #2241 submitted. Inspection
+                            assigned to Zone 5 cleanup crew.</p>
+                        <div
+                            class="inline-flex items-center gap-1 bg-error-container/30 text-error px-2 py-0.5 rounded-full mt-2">
+                            <span class="text-[10px] font-bold uppercase tracking-wider">Open</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Promo Banner -->
+        <section class="rounded-2xl overflow-hidden relative h-48 group">
+            <img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                data-alt="A cinematic, low-angle shot of a vibrant community gathering in a clean, modern urban park in Madurai during the golden hour. People are interacting with digital kiosks that blend seamlessly into the lush green surroundings. The lighting is warm and inviting, highlighting a sense of civic pride and technological advancement. The overall aesthetic is professional and high-contrast, reflecting the institutional trust of a modern government platform."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFEZpG9gFMTQSPt9inv3a79VonC0anrRLlQQ2j19mmLcdSaU9LvZAaXjSQkZ9HGU9cw6ZR0F-Dwgxd_2y1ALcdA93FaR2F4of0kMN20iSsDcD9Q2BuuXyvlIOwXYuQiPMt1u834e2GVgKfHZluoNhhyzAhxh_CLXK69yAppockv1TJi7aQNFvmzahnIf3F8zbf7Yss94sM3mLLWhHCiSjaXWScsk1bnXzUa1LoiwCPnG86CNz_uek99Vwo_zFH2E7LSWVshnrZpPg" />
+            <div
+                class="absolute inset-0 bg-gradient-to-t from-primary/90 to-transparent flex flex-col justify-end p-lg">
+                <h3 class="text-white font-headline-md text-headline-md">Gram Sabha Meet</h3>
+                <p class="text-primary-fixed font-body-md text-body-md">This Sunday, 10:00 AM at Ward Office.</p>
+            </div>
+        </section>
+    </main>
+    <!-- Bottom Navigation Bar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full flex justify-around items-center px-2 py-3 bg-surface-container dark:bg-surface-container-lowest z-50 rounded-t-xl shadow-md">
+        <!-- Home (Active) -->
+        <a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-xl p-2 active:scale-90 duration-200 transition-all"
+            href="homepage.html">
+            <span class="material-symbols-outlined" data-icon="home"
+                style="font-variation-settings: 'FILL' 1;">home</span>
+            <span class="font-label-md text-label-md">Home</span>
+        </a>
+        <!-- Report -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200"
+            href="report_issue.html">
+            <span class="material-symbols-outlined" data-icon="campaign">campaign</span>
+            <span class="font-label-md text-label-md">Report</span>
+        </a>
+        <!-- Map -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200"
+            href="wardmap.html">
+            <span class="material-symbols-outlined" data-icon="map">map</span>
+            <span class="font-label-md text-label-md">Map</span>
+        </a>
+        <!-- Reps -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200"
+            href="my_representatives.html">
+            <span class="material-symbols-outlined" data-icon="groups">groups</span>
+            <span class="font-label-md text-label-md">Reps</span>
+        </a>
+        <!-- Profile -->
+        <a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline p-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all active:scale-90 duration-200"
+            href="profile.html">
+            <span class="material-symbols-outlined" data-icon="person">person</span>
+            <span class="font-label-md text-label-md">Profile</span>
+        </a>
+    </nav>
+    <script>
+        // Simple scroll interaction for header shadow
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-sm');
+            } else {
+                header.classList.remove('shadow-sm');
+            }
+        });
+
+        // Feedback for buttons
+        // document.querySelectorAll('button, a').forEach(btn => {
+        //     btn.addEventListener('click', function(e) {
+        //         const ripple = document.createElement('div');
+        //         ripple.className = 'absolute bg-white/20 rounded-full w-2 h-2 animate-ping pointer-events-none';
+        //         ripple.style.left = e.clientX + 'px';
+        //         ripple.style.top = e.clientY + 'px';
+        //         document.body.appendChild(ripple);
+        //         setTimeout(() => ripple.remove(), 500);
+        //         window.location.href = 'report_issue.html';
+        //     });
+        // });
+
+        const submitButton = document.getElementById('ReportBtn');
+
+        submitButton.addEventListener('click', () => {
+            const body = document.body;
+            body.style.transition = 'opacity 0.5s ease-out';
+            body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'report_issue.html';
+            }, 500);
+        });
+
+
+
+    </script>
+</body>
+
+</html>

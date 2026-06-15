@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Naam Naadu - Location Setup</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed": "#d8e2ff",
+                        "error": "#ba1a1a",
+                        "tertiary-fixed": "#ffdbd0",
+                        "on-secondary-fixed-variant": "#00513e",
+                        "on-surface": "#1a1b1f",
+                        "on-surface-variant": "#44474f",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001a42",
+                        "on-tertiary-fixed-variant": "#852400",
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#f1f0f5",
+                        "secondary": "#086b53",
+                        "on-background": "#1a1b1f",
+                        "inverse-primary": "#aec6ff",
+                        "on-secondary-container": "#167159",
+                        "surface-bright": "#faf9fe",
+                        "secondary-fixed": "#a0f3d4",
+                        "primary-container": "#1d3a6e",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb59e",
+                        "surface-container": "#eeedf2",
+                        "on-error-container": "#93000a",
+                        "background": "#faf9fe",
+                        "surface": "#faf9fe",
+                        "primary": "#002456",
+                        "surface-dim": "#dad9de",
+                        "outline-variant": "#c4c6d1",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed": "#002117",
+                        "primary-fixed-dim": "#aec6ff",
+                        "on-tertiary-container": "#ff825a",
+                        "secondary-fixed-dim": "#84d6b9",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-container": "#a0f3d4",
+                        "on-primary-container": "#8ba5e0",
+                        "outline": "#747780",
+                        "tertiary": "#4c1100",
+                        "inverse-surface": "#2f3034",
+                        "surface-tint": "#435e94",
+                        "tertiary-container": "#711e00",
+                        "on-primary-fixed-variant": "#2a467a",
+                        "surface-container-low": "#f4f3f8",
+                        "surface-variant": "#e3e2e7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "32px",
+                        "base": "4px",
+                        "gutter": "16px",
+                        "sm": "12px",
+                        "lg": "24px",
+                        "margin-mobile": "16px",
+                        "xs": "8px",
+                        "xl": "32px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "caption": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "caption": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #faf9fe;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom map container styling */
+        .map-container {
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+            -webkit-mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface antialiased min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline h-16 flex items-center justify-center">
+<div class="flex justify-between items-center px-margin-mobile h-16 w-full max-w-7xl mx-auto">
+<div class="flex items-center gap-4">
+<button class="active:scale-95 duration-150 p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-primary-fixed">Naam Naadu</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="active:scale-95 duration-150 p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">location_on</span>
+</button>
+<button class="active:scale-95 duration-150 p-2 rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-primary dark:text-primary-fixed">notifications</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow pt-24 pb-32 px-margin-mobile max-w-2xl mx-auto w-full">
+<div class="flex flex-col gap-8">
+<!-- Header Section -->
+<section class="flex flex-col gap-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Your Ward</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Identify your constituency and ward to receive personalized local alerts and connect with your representatives.</p>
+</section>
+<!-- Input Form Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Constituency Dropdown -->
+<div class="flex flex-col gap-2 p-4 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm">
+<label class="font-label-md text-label-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">account_balance</span>
+                        Select Constituency
+                    </label>
+<div class="relative">
+<select class="w-full bg-surface-bright border border-outline rounded-lg px-4 py-3 appearance-none font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-primary">
+<option disabled="" selected="" value="">Choose constituency</option>
+<option value="thousand_lights">Thousand Lights</option>
+<option value="madurai_central">Madurai Central</option>
+<option value="mylapore">Mylapore</option>
+<option value="coimbatore_south">Coimbatore South</option>
+</select>
+<div class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none">
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Ward Number Input -->
+<div class="flex flex-col gap-2 p-4 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm">
+<label class="font-label-md text-label-md text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">tag</span>
+                        Ward Number
+                    </label>
+<input class="w-full bg-surface-bright border border-outline rounded-lg px-4 py-3 font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-primary" placeholder="e.g., 112" type="text"/>
+</div>
+</section>
+<!-- Map View Section -->
+<section class="relative w-full rounded-2xl overflow-hidden border border-outline-variant bg-surface-container-high aspect-[16/10] shadow-sm">
+<div class="absolute inset-0 z-0">
+<img alt="A detailed digital map layout of a city ward boundary in Tamil Nadu. The map features high-contrast vector lines for streets and blocks, with a prominent glowing blue highlight area representing the specific ward. The aesthetic is clean and professional, resembling a modern GIS governmental interface with a white and navy color scheme. The lighting is digital and crisp, emphasizing data clarity and civic authority." class="w-full h-full object-cover" data-location="Madurai" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzB2b7wPJJwdgb1QEUypadqU8ILJq0retXlfYiUWc9R4eW8epeENLFRg3JDDaTSPCbOL-1SFnBj_wsWPsu3pwSoOWhOVlVl7KxIj0rkXDXjyiy1uUXQK-G34JuMO3dFBB0Z8bhaW3-mmYopR6hamjUMPYY_tnq7-LhGxoyv5jRJqbbnzSTEEeXp_7DtSkQxrAZEBck5FqzAp91F6caK4JG7OeyRfVRTHnf5FinHRZNZ5_oSLMFVDm1gfAYrfL5GuFoyVf-8F6izL4"/>
+</div>
+<!-- Overlay Legend -->
+<div class="absolute top-4 left-4 z-10 bg-surface/90 backdrop-blur-sm p-3 rounded-lg border border-outline-variant flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary-container border border-primary"></div>
+<span class="font-label-md text-label-md text-on-surface">Highlighted Ward</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">my_location</span>
+<span class="font-label-md text-label-md text-on-surface">Your Location</span>
+</div>
+</div>
+<!-- Map Controls -->
+<div class="absolute bottom-4 right-4 z-10 flex flex-col gap-2">
+<button class="bg-surface p-2 rounded-lg shadow-md border border-outline-variant active:scale-95 duration-150">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="bg-surface p-2 rounded-lg shadow-md border border-outline-variant active:scale-95 duration-150">
+<span class="material-symbols-outlined">remove</span>
+</button>
+</div>
+</section>
+<!-- Footer Action -->
+<div class="flex flex-col gap-4">
+<button class="w-full bg-primary text-on-primary py-4 rounded-xl font-label-md text-label-md uppercase tracking-wider shadow-lg active:scale-95 transition-all duration-200 flex items-center justify-center gap-2">
+                    Confirm Location
+                    <span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+<p class="text-center font-caption text-caption text-on-surface-variant">
+                    Your ward determines which government offices and representatives you can interact with.
+                </p>
+</div>
+</div>
+</main>
+<!-- Bottom Navigation Bar (Hidden on Desktop, Visible on Mobile via instructions) -->
+<!-- Although instruction says suppress for transactional, this "Map" screen matches a nav label, but the prompt implies a setup flow. Per "Automatic Suppression" rule: If page intent is onboarding, exclude. However, if the user sees this as a 'Map' destination, it should appear. Let's assume this is a focused Setup screen and suppress to keep it transactional/focused. -->
+<script>
+        // Micro-interaction for input fields
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.classList.add('border-primary');
+                el.parentElement.classList.add('ring-1');
+                el.parentElement.classList.add('ring-primary');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.classList.remove('border-primary');
+                el.parentElement.classList.remove('ring-1');
+                el.parentElement.classList.remove('ring-primary');
+            });
+        });
+
+        // Hover animation for the primary button
+        const confirmBtn = document.querySelector('button.bg-primary');
+        if (confirmBtn) {
+            confirmBtn.addEventListener('mouseenter', () => {
+                confirmBtn.classList.add('shadow-primary-container/20');
+                window.location.href = 'homepage.html';
+            });
+        }
+    </script>
+</body></html>
